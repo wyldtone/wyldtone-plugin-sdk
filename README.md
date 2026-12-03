@@ -127,12 +127,12 @@ real-time behavior**. See [developer workflow](docs/developer-workflow.md).
 ./wyldtone build examples/gain/plugin.config.json
 # Supply the exact WAP file created by the build.
 ./wyldtone host render \
-  examples/gain/build/wyldtone/SDK-Gain-Example.wap \
+  examples/gain/build/wyldtone/Vanilla-Gain.wap \
   --wav input.wav --out output.wav
 
 # Or generate a 110 Hz sine test signal:
 ./wyldtone host render \
-  examples/gain/build/wyldtone/SDK-Gain-Example.wap \
+  examples/gain/build/wyldtone/Vanilla-Gain.wap \
   --test-tone 110 --duration 2 --rate 48000 --out test-output.wav
 ```
 
