@@ -32,7 +32,7 @@ WASM_PLUGIN_EXPORT int32_t plugin_input_bus_channels(int32_t bus_index) {
 WASM_PLUGIN_EXPORT int32_t plugin_output_bus_channels(int32_t bus_index) {
     return bus_index == 0 ? 2 : 0;
 }
-int32_t plugin_name(int32_t ptr, int32_t size) { return copy_string("SDK Gain Example", ptr, size); }
+int32_t plugin_name(int32_t ptr, int32_t size) { return copy_string("Vanilla Gain", ptr, size); }
 int32_t plugin_buffer_ptr() { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(audio_buffer)); }
 void plugin_process(int32_t ptr, int32_t samples) {
     if (ptr != plugin_buffer_ptr() || samples < 0 || samples > 16384) return;
