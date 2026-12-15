@@ -4,7 +4,7 @@ Build standalone `.wap` WebAssembly audio plugins with Vanilla C++, Faust, or
 JUCE. The WAP ABI and manifest are public; the **Wyldtone engine itself is not
 included and remains proprietary**.
 
-**Beta version:** `0.2.0-beta.1` (source-only). This repository provides the SDK source;
+**SDK workspace version:** `0.2.0-beta.2` (source-only beta). This repository provides the SDK source;
 there are no prebuilt WAPs, Docker images or JUCE framework files in the release.
 The beta is not a security certification or an independent legal assessment.
 See [third-party notices](THIRD-PARTY-NOTICES.md) and [security guidance](SECURITY.md)
@@ -14,8 +14,9 @@ for distribution boundaries and known limitations.
 
 For a web-based walkthrough including publishing and Closed Beta access,
 see the [Wyldtone SDK Getting Started guide](https://wyldtone.com/sdk/getting-started/).
-The commands here track the `main` branch; the source-only `v0.2.0-beta.1`
-release is an earlier snapshot.
+The commands here track this source tree. For a reproducible build, choose a
+published tag from [GitHub Releases](https://github.com/wyldtone/wyldtone-plugin-sdk/releases)
+and check out that tag before building. See [release notes](CHANGELOG.md).
 
 Requirements: **Git, Docker Engine with Docker Compose v2**, and a Linux
 x86-64 (amd64) machine with enough free disk space for the toolchain build.

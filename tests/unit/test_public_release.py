@@ -2,6 +2,7 @@
 import unittest
 import json
 import re
+import tomllib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -19,6 +20,16 @@ class ReleaseBoundaryTests(unittest.TestCase):
         for path in ('LICENSE','NOTICE','THIRD-PARTY-NOTICES.md','SECURITY.md',
                     'docs/juce-licensing.md','docs/wap-format.md','docs/reference-host.md'):
             self.assertTrue((ROOT/path).is_file(),path)
+    def test_workspace_release_versions_match(self):
+        manifest = tomllib.loads((ROOT / "Cargo.toml").read_text())
+        version = manifest["workspace"]["package"]["version"]
+        lock = tomllib.loads((ROOT / "Cargo.lock").read_text())
+        for member in manifest["workspace"]["members"]:
+            crate = tomllib.loads((ROOT / member / "Cargo.toml").read_text())["package"]
+            self.assertEqual(crate["version"], {"workspace": True})
+            entries = [p for p in lock["package"] if p["name"] == crate["name"]]
+            self.assertEqual([p["version"] for p in entries], [version])
+        self.assertIn(f"`{version}`", (ROOT / "README.md").read_text())
     def test_gain_example_package_references_match_config(self):
         config = json.loads((ROOT / "examples/gain/plugin.config.json").read_text())
         package = re.sub(r"[^A-Za-z0-9]+", "-", config["name"]).strip("-") + ".wap"
