@@ -31,7 +31,7 @@ cargo build --release --locked -p wyldtone-wap-host
 With the SDK Docker image (rebuild once after SDK update):
 
 ```sh
-docker compose run --rm sdk host inspect examples/gain/build/wyldtone/SDK-Gain-Example.wap
+docker compose run --rm sdk host inspect examples/gain/build/wyldtone/Vanilla-Gain.wap
 ```
 
 Substitute the actual generated package file (check `examples/gain/build/wyldtone/`).

@@ -8,7 +8,7 @@ python3 tools/check_plugin_configs.py
 cargo test --release --locked --workspace
 cargo run --release --locked -p wyldtone-cli -- build examples/gain/plugin.config.json
 cargo run --release --locked -p wyldtone-wap-host -- render \
-  examples/gain/build/wyldtone/SDK-Gain-Example.wap \
+  examples/gain/build/wyldtone/Vanilla-Gain.wap \
   --test-tone 110 --duration 0.5 --out examples/gain/build/wyldtone/reference-output.wav
 if command -v faust >/dev/null 2>&1; then
   cargo run --release --locked -p wyldtone-cli -- build examples/faust_gain/plugin.config.json

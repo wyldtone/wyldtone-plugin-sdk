@@ -12,6 +12,11 @@ for distribution boundaries and known limitations.
 
 ## Your first plugin (Linux / Docker)
 
+For a web-based walkthrough including publishing and Closed Beta access,
+see the [Wyldtone SDK Getting Started guide](https://wyldtone.com/sdk/getting-started/).
+The commands here track the `main` branch; the source-only `v0.2.0-beta.1`
+release is an earlier snapshot.
+
 Requirements: **Git, Docker Engine with Docker Compose v2**, and a Linux
 x86-64 (amd64) machine with enough free disk space for the toolchain build.
 The first Docker build downloads compiler and Rust dependencies and may take
@@ -71,7 +76,9 @@ local SDK folder. For optional JUCE builds, place a licensed checkout at
 
 ### Supported and unverified environments
 
-The SDK is continuously tested on **GitHub-hosted Linux x86-64** runners.
+SDK smoke and JUCE compatibility workflows currently run on demand on
+**GitHub-hosted Linux x86-64** runners; the latency ABI regression workflow
+also runs automatically on relevant changes.
 The Windows launcher and Docker Desktop instructions are provided, but
 there is no separate Windows CI runner. macOS, including Apple Silicon
 (arm64), has **not been validated by CI**; platform-specific build issues
@@ -85,10 +92,10 @@ can inspect WAPs and process mono/stereo WAV files or generated test tones
 without a sound card. It is a development and interoperability tool, not a
 real-time DAW, live instrument processor or secure service for unknown plugins.
 
-The **actual Wyldtone audio host/engine is proprietary and currently in
-private testing. It is not publicly available yet.** When a public
-host beta becomes available, installation and plugin-loading instructions
-can be linked here. You do **not** need access to that private host to build
+The **actual Wyldtone audio host/engine is proprietary** and distributed
+separately through the [Wyldtone Closed Beta](https://wyldtone.com/beta/).
+Access requires an invitation; the public SDK and offline reference host
+do not require a Wyldtone account. See the [desktop guide](https://wyldtone.com/getting-started/). You do **not** need access to that private host to build
 and test plugins with this SDK.
 
 See [developer workflow](docs/developer-workflow.md),
