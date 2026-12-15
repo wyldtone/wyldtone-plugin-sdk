@@ -10,7 +10,7 @@ sudo docker compose run --rm sdk test
 sudo docker compose run --rm sdk build examples/gain/plugin.config.json
 sudo docker compose run --rm sdk build examples/faust_gain/plugin.config.json
 sudo docker compose run --rm sdk host render \
-  examples/gain/build/wyldtone/SDK-Gain-Example.wap \
+  examples/gain/build/wyldtone/Vanilla-Gain.wap \
   --test-tone 110 --duration 1 --out examples/gain/build/wyldtone/result.wav
 ```
 

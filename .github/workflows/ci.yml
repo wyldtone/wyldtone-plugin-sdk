@@ -84,7 +84,7 @@ jobs:
           # Normalized parameter values map to -24 / 0 / +12 dB.
           # C++ range [-24,+24] => 0 / 0.5 / 0.75
           # Faust range [-24,+12] => 0 / (24/36) / 1.
-          cpp_wap=examples/gain/build/wyldtone/SDK-Gain-Example.wap
+          cpp_wap=examples/gain/build/wyldtone/Vanilla-Gain.wap
           faust_wap=examples/faust_gain/build/wyldtone/Faust-Stereo-Gain.wap
 
           docker compose run --rm sdk host render "$cpp_wap" --test-tone 110 --duration 1 --rate 48000 --param gain=0 --out examples/gain/build/wyldtone/ci-low.wav

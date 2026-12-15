@@ -38,7 +38,7 @@ case "$1" in
 Usage:
   docker compose run --rm sdk versions
   docker compose run --rm sdk doctor
-  docker compose run --rm sdk init-juce projects/Plugin --id org.example.plugin --name Plugin --description 'Plugin description'
+  docker compose run --rm sdk init-juce projects/Plugin --id org.example.plugin --name Plugin --description 'Plugin description' --category Utility
   docker compose run --rm sdk new MyEffect --template cpp
   docker compose run --rm sdk new MySynth --template faust
   docker compose run --rm sdk new MyJucePlugin --template juce
@@ -50,8 +50,8 @@ Usage:
   docker compose run --rm sdk test-dsp examples/gain/build/wyldtone/plugin.wasm
   docker compose run --rm sdk benchmark examples/gain/build/wyldtone/plugin.wasm --reference-id local-reference-v1
   docker compose run --rm sdk test
-  docker compose run --rm sdk host inspect examples/gain/build/wyldtone/SDK-Gain-Example.wap
-  docker compose run --rm sdk host render examples/gain/build/wyldtone/SDK-Gain-Example.wap --test-tone 110 --out test.wav
+  docker compose run --rm sdk host inspect examples/gain/build/wyldtone/Vanilla-Gain.wap
+  docker compose run --rm sdk host render examples/gain/build/wyldtone/Vanilla-Gain.wap --test-tone 110 --out test.wav
   docker compose run --rm sdk shell
 HELP
     ;;

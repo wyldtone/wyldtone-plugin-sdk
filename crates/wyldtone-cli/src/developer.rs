@@ -79,7 +79,7 @@ pub fn new(args: &[String]) -> Result<()> {
     let (backend_key, backend, files): (&str, serde_json::Value, Vec<(&str, String)>) = match options.template {
         Template::Cpp => {
             let source = include_str!("../../../examples/gain/plugin.cpp")
-                .replace("SDK Gain Example", &name);
+                .replace("Vanilla Gain", &name);
             ("cpp", serde_json::json!({"sources":["plugin.cpp"]}), vec![("plugin.cpp", format!("// SPDX-License-Identifier: Apache-2.0\n{source}"))])
         }
         Template::Juce => {
@@ -285,6 +285,11 @@ mod tests {
             assert_eq!(config["name"],"NewEffect");
             assert_eq!(config["audio"]["inputs"][0],2);
             assert!(config.get(template).is_some());
+            if template == "cpp" {
+                let source = fs::read_to_string(path.join("plugin.cpp")).unwrap();
+                assert!(source.contains(r#"copy_string("NewEffect", ptr, size)"#));
+                assert!(!source.contains(r#"copy_string("Vanilla Gain", ptr, size)"#));
+            }
             assert!(new(&args).is_err());
             fs::remove_dir_all(base).unwrap();
         }

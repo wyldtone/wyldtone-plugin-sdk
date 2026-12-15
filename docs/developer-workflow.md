@@ -247,7 +247,7 @@ Use the existing sources instead of copying the sample config:
 ./wyldtone init-juce projects/obsidian_b7000 \
   --id com.leighpierce.obsidianb7000 \
   --name "Obsidian B7000" \
-  --description "Circuit-modelled bass preamp and overdrive"
+  --description "Circuit-modelled bass preamp and overdrive" --category Drive
 ```
 
 If the project exposes several processors, select the one to package explicitly
